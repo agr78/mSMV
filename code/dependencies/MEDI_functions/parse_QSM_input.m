@@ -177,6 +177,12 @@ if ismember('B0_mag', who('-file', opts.filename))
 else
     opts.B0_mag = [];
 end
+% Prefilter flag
+if ismember('prefilter', who('-file', opts.filename))
+    opts.prefilter = getfield(load(opts.filename, 'prefilter'), 'prefilter');
+else
+    opts.prefilter = [];
+end
 % Save mSMV output
 if ismember('save_msmv', who('-file', opts.filename))
     opts.save_msmv = getfield(load(opts.filename, 'save_msmv'), 'save_msmv');

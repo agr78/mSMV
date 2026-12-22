@@ -24,8 +24,6 @@ function RDF = msmv(RDF,Mask,R2s,voxel_size,radius,tmin,maxk,vessel_radius,B0_ma
     % Default to prefiltering with SMV
     if nargin <= 9 || isempty(prefilter)
         prefilter = 1;
-    else
-        prefilter = 0;
     end
     % Default field strength
     if nargin <= 8 || isempty(B0_mag)
