@@ -59,11 +59,14 @@ D = dipole_kernel(matrix_size, voxel_size, B0_dir);
 
 if smv == 1
     SphereK = single(sphere_kernel(matrix_size, voxel_size,radius));
-    if opts.smv_shrink_mask && ~opts.msmv
-        disp('Eroding mask')
-        Mask = SMV(Mask, SphereK)>0.999;
+    if ~opts.msmv
+        if opts.smv_shrink_mask
+            disp('Eroding mask')
+            Mask = SMV(Mask, SphereK)>0.999;
+        end
+        % Filter the field when the dipole kernel is filtered
         RDF = Mask.*(RDF - SMV(RDF, SphereK));
-    end   
+    end
     if opts.msmv
         RDF = msmv(RDF,Mask,opts.R2s,voxel_size);
     end
