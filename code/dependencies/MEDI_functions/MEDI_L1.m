@@ -63,13 +63,16 @@ if smv == 1
         radius = 5;
     end
     SphereK = single(sphere_kernel(matrix_size, voxel_size,radius));
-    if opts.smv_shrink_mask && ~opts.msmv
-        disp('Eroding mask')
-        Mask = SMV(Mask, SphereK)>0.999;
+    if ~opts.msmv
+        if opts.smv_shrink_mask
+            disp('Eroding mask')
+            Mask = SMV(Mask, SphereK)>0.999;
+        end
+        % Filter the field when the dipole kernel is filtered
         RDF = Mask.*(RDF - SMV(RDF, SphereK));
-    end   
+    end
     if opts.msmv
-        tic; RDF = msmv(RDF,Mask,opts.R2s,voxel_size,radius,opts.tmin,opts.maxk,opts.vessel_radius,opts.B0_mag); toc;
+        tic; RDF = msmv(RDF,Mask,opts.R2s,voxel_size,radius,opts.tmin,opts.maxk,opts.vessel_radius,opts.B0_mag,opts.prefilter); toc;
         if opts.save_msmv == 1
             disp('Saving local field for source separation in `RDF_msmv.mat`')
             R2s = opts.R2s;
